@@ -4,6 +4,7 @@
 #include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/error.hpp"
 #include "aioi/likelihood.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <array>
@@ -16,10 +17,63 @@
 #include <map>
 #include <new>
 #include <numeric>
+#include <span>
 #include <system_error>
 #include <type_traits>
 
 namespace aioi::detail {
+std::optional<double> x1_rejoin_shift(double shift,std::span<const double> p,std::span<const double> ref_p,
+                                      double parent_shift,std::span<const double> g,std::span<const double> ref_g,
+                                      bool enclose) {
+    // Both normalized rows peak at one, so each scale shift lies between
+    // its component extrema. Reject a wide gap before scanning either row.
+    constexpr double limit=1.e-10;
+    const double gap=std::abs(shift-parent_shift);
+    if(!(gap<=2*limit) || p.empty() || g.empty() || p.size()!=ref_p.size() || g.size()!=ref_g.size()) return {};
+
+    // Keep the original certificate and its exact choice of shift first.
+    const auto same_weights=[](auto a,auto b) {
+        for(std::size_t i=0;i<a.size();++i) {
+            const double x=a[i],y=b[i];
+            if(!(x>=0. && y>=0. && std::isfinite(x) && std::isfinite(y))) return false;
+            if(x!=y && (!(x>0. && y>0.) || std::abs(x-y)/std::min(x,y)>1.e-12)) return false;
+        }
+        return true;
+    };
+    if(gap<=1.e-11 && same_weights(p,ref_p) && same_weights(g,ref_g)) return shift;
+    if(!enclose) return {};
+
+    constexpr double eps=std::numeric_limits<double>::epsilon();
+    constexpr double minimum_weight=std::numeric_limits<double>::min()/eps;
+    double lower=std::numeric_limits<double>::infinity(),upper=-lower;
+    const auto include=[&](double s,auto a,auto b) {
+        double low=1.,high=-1.;
+        for(std::size_t i=0;i<a.size();++i) {
+            const double x=a[i],y=b[i];
+            if(x==0. && y==0.) continue;
+            // Identical support, with even adjacent differences normal.
+            if(!(x>=minimum_weight && x<=1. && y>=minimum_weight && y<=1.)) return false;
+            const double d=(x-y)/y;
+            if(std::abs(d)>2*limit) return false;
+            low=std::min(low,d);
+            high=std::max(high,d);
+        }
+        if(low>high) return false;
+        // d/(1+d) <= log(x/y) <= d. Both bounds are increasing, so
+        // only the two extrema need translating into log scale.
+        lower=std::min(lower,s+low/(1.+low));
+        upper=std::max(upper,s+high);
+        return true;
+    };
+    if(!include(shift,p,ref_p) || !include(parent_shift,g,ref_g)) return {};
+    const double mid=std::midpoint(lower,upper);
+    // Measure both distances to the rounded midpoint. Allow for scale
+    // subtraction, endpoint addition and rounding of the tiny ratios.
+    const double margin=4*eps*std::max({1.,std::abs(shift),std::abs(parent_shift)});
+    if(std::max(mid-lower,upper-mid)+margin<=limit) return mid;
+    return {};
+}
+
 namespace {
 constexpr double impossible = -std::numeric_limits<double>::infinity();
 constexpr unsigned max_graft_lanes=8;
@@ -81,14 +135,6 @@ private:
     std::vector<TargetIndex> by_shape_;
     bool prepare_rejoins();
     bool cut_rotations(NodeId,NodeId,unsigned,InsideRow&,InsideRow&,Row&) const;
-    bool same_weights(const OutsideRow& a,const OutsideRow& b) const {
-        for(std::size_t i=0;i<count_;++i) {
-            const double x=a.adjoint[i],y=b.adjoint[i];
-            if(!(x>=0. && y>=0. && std::isfinite(x) && std::isfinite(y))) return false;
-            if(x!=y && (!(x>0. && y>0.) || std::abs(x-y)/std::min(x,y)>1.e-12)) return false;
-        }
-        return true;
-    }
     std::size_t radius_;
     std::vector<NodeId> order_, cuts_;
     std::vector<std::vector<double>> scores_;
@@ -97,7 +143,7 @@ private:
     unsigned workers_;
     double label_factor_ = 0;
     std::vector<TreeTransferSolve> factors_;
-    bool disabled_ = false;
+    bool disabled_ = false, large_rejoins_ = false;
     std::vector<NodeId> shape_;
     CutEquivalence equivalent_;
     // All members of a complete subtree occupy one postorder interval.
@@ -198,9 +244,9 @@ private:
     };
     template<bool Local>
     using DownRows = std::conditional_t<Local,LocalDown,std::vector<const InsideRow*>>;
-    struct RejoinCounts {std::size_t rejoins=0,targets=0;};
+    struct RejoinState {std::size_t rejoins=0,targets=0;bool enclose=false;};
     template<bool Local>
-    CutTable<Local,double> score_x1(NodeId,unsigned,RejoinCounts*) const;
+    CutTable<Local,double> score_x1(NodeId,unsigned,RejoinState*) const;
     template<bool Local=false>
     InsideRow mixed(NodeId,NodeId,const DownRows<Local>&,NodeId,NodeId,unsigned,bool=false,
                     CutTable<Local,InsideRow>* =nullptr,InsideRow* =nullptr,
@@ -241,7 +287,7 @@ private:
         projected.scale=incoming.scale+normalize(projected.adjoint);
     }
     void outside_child(const OutsideRow&, const InsideRow&, OutsideRow&, unsigned lane, bool project=true) const;
-    std::vector<double> score_cut(NodeId, unsigned lane,RejoinCounts&) const;
+    std::vector<double> score_cut(NodeId, unsigned lane,RejoinState&) const;
 };
 
 template<std::size_t Width>
@@ -255,6 +301,10 @@ DtlGraftWorkspace<Width>::DtlGraftWorkspace(const Tree& tree, DtlGraftModel mode
             // Equivalent cuts preserve scores but can map a local
             // placement beyond the radius of its representative.
             if(!radius_) {
+                // The binary tree has 2*tips-1 nodes. Use the requested
+                // worker count here, before the lane cap loses that distinction.
+                large_rejoins_=model_.allow_rejoin && workers==8 &&
+                    inside_.size()>=2*8192-1 && inside_.size()<=2*10000-1;
                 equivalent_.prepare(tree_,order_,model_.gene_species,count_);
                 // Rooted mapped topology is enough to identify equivalent
                 // inside terms. Child order and gene names do not contribute.
@@ -673,7 +723,7 @@ bool DtlGraftWorkspace<Width>::cut_rotations(NodeId cut,NodeId t,unsigned lane,I
 
 template<std::size_t Width>
 template<bool Local>
-CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned lane,RejoinCounts* reuse) const {
+CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned lane,RejoinState* reuse) const {
     const auto parent=*tree_.nodes[cut].parent;
     const auto& arms=tree_.nodes[parent].children;
     const auto other=arms[arms[0]==cut?1:0];
@@ -813,14 +863,13 @@ CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned la
         // p is already scored. Below p, rotations that skip it depend
         // on g too. An unchanged subtree at g fixes all sibling and
         // child-uncle pairs. Each remaining step is nonnegative and
-        // linear in this pair of adjoints with a common scale shift.
+        // linear in this pair, so it preserves their common log bounds.
         if constexpr (Width==0 && !Local) if(reuse && p!=tree_.root && down[g]==&inside_[g] && tree_.nodes[p].parent==g) {
-            const auto shift=outside[p].scale-outside_[p].scale;
-            const auto parent_shift=outside[g].scale-outside_[g].scale;
-            if(std::abs(shift-parent_shift)<=1.e-11 &&
-               same_weights(outside[p],outside_[p]) && same_weights(outside[g],outside_[g])) {
+            if(const auto shift=x1_rejoin_shift(
+                   outside[p].scale-outside_[p].scale,outside[p].adjoint,outside_[p].adjoint,
+                   outside[g].scale-outside_[g].scale,outside[g].adjoint,outside_[g].adjoint,reuse->enclose)) {
                 if(shifts.empty()) shifts.assign(inside_.size(),impossible);
-                mark_children(pair,shift);
+                mark_children(pair,*shift);
                 ++reuse->rejoins;
                 for(auto v:pair) bypass[v].adjoint=Row{};
                 release();
@@ -1005,7 +1054,7 @@ CutTable<Local,double> DtlGraftWorkspace<Width>::score_x1(NodeId cut,unsigned la
 }
 
 template<std::size_t Width>
-std::vector<double> DtlGraftWorkspace<Width>::score_cut(NodeId cut, unsigned lane,RejoinCounts& reuse) const {
+std::vector<double> DtlGraftWorkspace<Width>::score_cut(NodeId cut, unsigned lane,RejoinState& reuse) const {
     if (model_.eta>0) {
         if constexpr (Width==0) if(!targets_.empty()) {
             auto scores=score_x1<false>(cut,lane,&reuse);
@@ -1154,7 +1203,12 @@ std::optional<ReconciliationScore> DtlGraftWorkspace<Width>::score(NodeId cut, N
         if(local) local_scores_.resize(count);
         else scores_.resize(count);
         try {
-            std::array<RejoinCounts,max_graft_lanes> reuse{};
+            std::array<RejoinState,max_graft_lanes> reuse{};
+            // Only the caller sees the thread-local budgets. Reference rows
+            // already require unrestricted factored X1 with positive transfer.
+            if constexpr (Width==0) if(large_rejoins_ && !targets_.empty() &&
+                !MemoryBudget::current() && !CpuBudget::cpu_limited() && !CpuBudget::wall_remaining())
+                for(auto& r:reuse) r.enclose=true;
             std::atomic<std::size_t> next{lanes};
             const auto work=[&](unsigned lane) {
                 std::size_t index=lane;

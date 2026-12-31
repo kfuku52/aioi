@@ -9,7 +9,14 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <numeric>
+#include <span>
 #include <stdexcept>
+
+namespace aioi::detail {
+std::optional<double> x1_rejoin_shift(double,std::span<const double>,std::span<const double>,
+                                      double,std::span<const double>,std::span<const double>,bool);
+}
 
 namespace {
 void check_score(const std::optional<aioi::ReconciliationScore>& fast,
@@ -122,6 +129,59 @@ void check_local_windows(const aioi::Tree& genes, const aioi::UndatedDtl& model)
     for (auto it=replay.rbegin();it!=replay.rend();++it) {
         const auto move=it->first;
         check_score(batch->score(move.pruned,move.target,budgets[placements++%budgets.size()]),it->second);
+    }
+}
+
+void check_rejoin_enclosure() {
+    using aioi::detail::x1_rejoin_shift;
+    using Row=std::array<double,4>;
+    const Row a{1.,.5,.25,0.},b{.25,1.,0.,.5};
+    constexpr double s=-2.,t=s+8.e-11;
+    auto p=a,g=b;
+    p[1]*=1.+5.e-13;
+    for(bool enabled:{false,true})
+        if(x1_rejoin_shift(s,p,a,s+9.e-12,g,b,enabled)!=s)
+            throw std::runtime_error("Strict X1 rejoin lost its original shift");
+
+    // A single component can move more than the radius when the
+    // midpoint still covers the entire interval, even at equal scales.
+    p[1]=a[1]*(1.+1.5e-10);
+    const auto one=x1_rejoin_shift(s,p,a,s,g,b,true);
+    if(!one || std::abs(*one-(s+.5*std::log(p[1]/a[1])))>1.e-15 || x1_rejoin_shift(s,p,a,s,g,b,false))
+        throw std::runtime_error("Incorrect X1 component interval");
+
+    // The lowest ratio comes from p and the highest from g. Neither
+    // row's own midpoint encloses both rows within the displacement limit.
+    p[1]=a[1]*(1.-6.e-11);
+    g[3]=b[3]*(1.+4.e-11);
+    const auto mid=x1_rejoin_shift(s,p,a,t,g,b,true);
+    const auto lo=s+std::log(p[1]/a[1]),hi=t+std::log(g[3]/b[3]);
+    if(x1_rejoin_shift(s,p,a,t,g,b,false) || !mid || std::abs(*mid-std::midpoint(lo,hi))>1.e-15 ||
+       x1_rejoin_shift(t,g,b,s,p,a,true)!=mid)
+        throw std::runtime_error("Missing common X1 log midpoint");
+    // Test the two extreme projections and mixtures of parent and
+    // grandparent terms, including a target dominated by one bypass.
+    for(double w:{0.,1.e-12,.25,.75,1.}) {
+        const double full=std::log(w*std::exp(s)*p[1]+(1.-w)*std::exp(t)*g[3]);
+        const double reused=*mid+std::log(w*a[1]+(1.-w)*b[3]);
+        if(!(std::abs(full-reused)<1.e-10)) throw std::runtime_error("Unenclosed X1 projection");
+    }
+    // Individually small discrepancies can still span too wide a joint
+    // interval. A very large scale also consumes the rounding allowance.
+    g[3]=b[3]*(1.+8.e-11);
+    if(x1_rejoin_shift(s,p,a,t,g,b,true) || x1_rejoin_shift(s,a,a,s+3.e-10,b,b,true) ||
+       x1_rejoin_shift(0.,a,a,2.e-10,b,b,true) || x1_rejoin_shift(s,p,a,t,Row{},Row{},true) ||
+       x1_rejoin_shift(1.e6,p,a,1.e6,b,b,true))
+        throw std::runtime_error("Wide or poorly resolved X1 rejoin");
+    const auto inf=std::numeric_limits<double>::infinity();
+    if(x1_rejoin_shift(inf,a,a,t,b,b,true) || x1_rejoin_shift(s,a,a,inf,b,b,true))
+        throw std::runtime_error("Nonfinite X1 shift admitted");
+    for(double bad:{0.,-1.,inf,std::numeric_limits<double>::quiet_NaN(),std::numeric_limits<double>::denorm_min()}) {
+        auto invalid=b;
+        invalid[3]=bad;
+        if(x1_rejoin_shift(s,p,a,t,invalid,b,true) || x1_rejoin_shift(t,b,invalid,s,p,a,true) ||
+           (bad!=0. && x1_rejoin_shift(s,p,a,t,invalid,invalid,true)))
+            throw std::runtime_error("Invalid X1 support or component admitted");
     }
 }
 
@@ -492,6 +552,7 @@ void check_workspace_widths(const aioi::Tree& genes) {
 }
 
 int main() try {
+    check_rejoin_enclosure();
     const auto species = aioi::parse_newick("((A,B),(C,(D,E)));", true);
     const auto genes = aioi::parse_newick("((((a,b),c),(d,(e,f))),((g,h),(i,j)));", false);
     check_workspace_widths(genes);
