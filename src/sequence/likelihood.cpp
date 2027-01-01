@@ -2851,12 +2851,19 @@ struct SequenceLikelihood::Impl {
         for(std::size_t k=0;k<size;++k) std::copy_n(substitution.frequencies.data(),substitution.states,m.values.data()+k*substitution.states);
         m.key=key;m.token=fresh_token();
     }
+    bool flat_branch_messages(const Tree& tree,std::size_t sites) const {
+        return branch_tree==&tree && compact_native_tips && !shared_root && !beagle_subtree_scales &&
+            !block_patterns && !MemoryBudget::current() && sites>=64 && substitution.free_rate &&
+            substitution.rates.size()==4 && ordered_scale_group_environment();
+    }
     bool use_arm_outside(const Tree& tree,std::size_t sites) const {
 #if AIOI_ARM_NATIVE_BRANCH_SLICES
         return branch_tree==&tree && incremental && shared_root && !block_patterns && !MemoryBudget::current() &&
             fit_threads_requested==8 && sites>=128 && taxa.size()>=4096 && substitution.free_rate &&
             substitution.rates.size()==4 && (substitution.states==4 || eligible_cherry_model(substitution)) &&
             ordered_scale_group_environment();
+#elif AIOI_APPLE_ARM64_CLANG21_RELEASE && AIOI_ORDERED_R4
+        return substitution.states==4 && flat_branch_messages(tree,sites);
 #else
         (void)tree;
         (void)sites;
@@ -2865,6 +2872,7 @@ struct SequenceLikelihood::Impl {
     }
     bool use_apple_lg_outside(const Tree& tree,std::size_t sites) const {
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
+        if(flat_branch_messages(tree,sites)) return eligible_cherry_model(substitution);
         if(branch_tree!=&tree || !shared_root || fit_threads_requested!=8 || sites<128 || taxa.size()<4096 ||
            block_patterns || MemoryBudget::current() || !eligible_cherry_model(substitution)) return false;
         std::uint64_t fp_control;
@@ -6198,7 +6206,8 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     profile.coefficients.resize(count*categories*n);profile.log_scales.resize(count*categories);
     profile.inside.resize(count*categories*n);profile.outside.resize(count*categories*n);
     impl_->prepare_native(tree,nullptr,edge);
-    const bool fixed_profile=native_fixed_rows || impl_->use_arm_outside(tree,count);
+    const bool arm_profile=impl_->use_arm_outside(tree,count);
+    const bool fixed_profile=native_fixed_rows || arm_profile;
     const bool observed_leaf=fixed_profile && n==20 && tree.nodes[edge].leaf();
     const bool edge_tip=impl_->compact_tip(edge);
     auto& path=impl_->edge_path;path.clear();for(auto id=*tree.nodes[edge].parent;id!=tree.root;id=*tree.nodes[id].parent) path.push_back(id);std::reverse(path.begin(),path.end());
@@ -6263,7 +6272,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         if(n==20) profile.prepare_mixture();
         return;
     }
-    if(by_depth && n==4 && impl_->shared_root && count>=128) {
+    if(by_depth && n==4 && (arm_profile || (impl_->shared_root && count>=128))) {
         bool use_dna_profile=fixed_profile;
 #if AIOI_APPLE_ARM64_CLANG21_RELEASE && defined(AIOI_ORDERED_APPLE_TRANSITION)
         if(impl_->fit_threads_requested==8 && impl_->taxa.size()>=4096) {

@@ -224,7 +224,8 @@ void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
            bits(a.free_rate_weights,b.free_rate_weights),"Parallel model trials changed the serial fit");
 }
 
-void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype,bool ladder=false,unsigned sites=17) {
+void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype,bool ladder=false,unsigned sites=17,
+                               bool repeated=false) {
     auto tree=aioi::parse_newick(shape(0,tips,ladder)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
     aioi::Alignment alignment;
@@ -239,7 +240,21 @@ void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype,bool ladder
         for(unsigned site=0;site<alignment.sites;++site) row.push_back(std::uint64_t{1}<<(random()%(dna?4:20)));
         if(ladder) for(unsigned site=0;site<alignment.sites;site+=7) row[site]|=1;
     }
-    const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",datatype),datatype);
+    aioi::SubstitutionParameters parameters;
+    if(repeated) {
+        // First eight tips distinguish global patterns. Most siblings
+        // have four distinct observations (including a mixed mask).
+        for(unsigned tip=8;tip<tips;++tip) {
+            auto& row=alignment.masks.at("g"+std::to_string(tip));
+            for(unsigned site=0;site<sites;++site) {
+                row[site]=std::uint64_t{1}<<((tip+site%4)%(dna?4:20));
+                if(site%4==0) row[site]|=1;
+            }
+        }
+        parameters.free_rate_rates={0.,.5,.5,2.5};
+        parameters.free_rate_weights={.125,.375,.25,.25};
+    }
+    const auto model=aioi::make_substitution(aioi::parse_model(dna?"GTR+R4":"LG+R4",datatype),datatype,parameters);
     aioi::SequenceLikelihood sequence(alignment,model,true,true);
     aioi::SearchModel search{sequence};
     aioi::SearchOptions options;
@@ -482,6 +497,8 @@ int main() {try {
     check_medium_branch_sweep(64,aioi::Datatype::dna,false,67);
     check_medium_branch_sweep(65,aioi::Datatype::aa,false,71);
     check_medium_branch_sweep(79,aioi::Datatype::dna,true,83);
+    check_medium_branch_sweep(73,aioi::Datatype::dna,false,131,true);
+    check_medium_branch_sweep(73,aioi::Datatype::aa,false,131,true);
     check_medium_branch_sweep(250,aioi::Datatype::dna);
     check_medium_branch_sweep(499,aioi::Datatype::aa);
     check_medium_branch_sweep(500,aioi::Datatype::dna);
