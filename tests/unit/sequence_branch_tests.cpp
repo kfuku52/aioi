@@ -12,6 +12,7 @@
 #include <random>
 #include <stdexcept>
 #include <tuple>
+#include <utility>
 
 namespace {
 std::size_t checks=0;std::uint64_t saved_rows=0;
@@ -223,7 +224,7 @@ void check_ordered_parallel_model_trials(bool protein, unsigned tips=160) {
            bits(a.free_rate_weights,b.free_rate_weights),"Parallel model trials changed the serial fit");
 }
 
-void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype,bool ladder=false) {
+void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype,bool ladder=false,unsigned sites=17) {
     auto tree=aioi::parse_newick(shape(0,tips,ladder)+";",false);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.07;
     aioi::Alignment alignment;
@@ -231,7 +232,7 @@ void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype,bool ladder
     const bool dna=datatype==aioi::Datatype::dna;
     // Exercise a long dirty path with enough sites for repeated subtree
     // patterns and a mixture of ambiguous and fully resolved observations.
-    alignment.sites=alignment.columns=ladder?83:17;
+    alignment.sites=alignment.columns=sites;
     std::mt19937_64 random(41);
     for(const auto& label:tree.leaf_labels()) {
         auto& row=alignment.masks[label];
@@ -271,6 +272,28 @@ void check_medium_branch_sweep(unsigned tips,aioi::Datatype datatype,bool ladder
         edit.nodes[edge].length=.19;
         expect(std::abs(profile.evaluate(.19)-aioi::reference_sequence_log_likelihood(edit,patterns,model))<1e-7,
                "Deferred ancestors survived the end of a branch sweep");
+    }
+    if(tips>=32 && tips<500 && sites>=64) {
+        // A public tree can reuse the old tip index for an internal node.
+        // Exchange the root and the first tip without changing the tree.
+        auto moved=result.tree;
+        const auto root=moved.root,tip=aioi::postorder(moved).front();
+        auto remap=[&](auto id){return id==root?tip:id==tip?root:id;};
+        std::swap(moved.nodes[root],moved.nodes[tip]);
+        moved.root=tip;
+        for(auto& node:moved.nodes) {
+            if(node.parent) node.parent=remap(*node.parent);
+            for(auto& child:node.children) child=remap(child);
+        }
+        aioi::SequenceLikelihood fresh(alignment,model,true,false);
+        for(const auto* current:{&std::as_const(moved),&result.tree}) {
+            const auto edge=aioi::postorder(*current).front();
+            const auto a=sequence.edge_likelihood(*current,edge);
+            const auto b=fresh.edge_likelihood(*current,edge);
+            expect(bits(a.inside,b.inside) && bits(a.outside,b.outside) &&
+                   bits(a.log_scales,b.log_scales) && bits(a.coefficients,b.coefficients),
+                   "A reordered tip reused a stale branch profile");
+        }
     }
 }
 void check_parallel_branch_sweep(unsigned tips) {
@@ -454,7 +477,11 @@ int main() {try {
     check_ordered_parallel_model_trials(true,400);
     check_medium_branch_sweep(127,aioi::Datatype::dna);
     check_medium_branch_sweep(127,aioi::Datatype::aa);
-    check_medium_branch_sweep(31,aioi::Datatype::aa,true);
+    check_medium_branch_sweep(31,aioi::Datatype::aa,true,83);
+    check_medium_branch_sweep(32,aioi::Datatype::aa,true,83);
+    check_medium_branch_sweep(64,aioi::Datatype::dna,false,67);
+    check_medium_branch_sweep(65,aioi::Datatype::aa,false,71);
+    check_medium_branch_sweep(79,aioi::Datatype::dna,true,83);
     check_medium_branch_sweep(250,aioi::Datatype::dna);
     check_medium_branch_sweep(499,aioi::Datatype::aa);
     check_medium_branch_sweep(500,aioi::Datatype::dna);

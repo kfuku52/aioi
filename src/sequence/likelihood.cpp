@@ -1742,8 +1742,8 @@ struct SequenceLikelihood::Impl {
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
     bool share_requested=false;
     bool gtr_branch_root_fold=false;
-    const bool beagle_subtree_scales;
     const bool compact_native_tips;
+    const bool beagle_subtree_scales;
     std::size_t block_patterns=0,block_begin=std::numeric_limits<std::size_t>::max();
     std::unique_ptr<SequenceLikelihood> block;
     std::vector<unsigned char> compact_root_pending,compact_tips;
@@ -2254,7 +2254,10 @@ struct SequenceLikelihood::Impl {
             };
             const auto scale_width=product(sites,cats),partial_width=product(scale_width,substitution.states),matrix_width=product(cats,product(substitution.states,substitution.states));
             const auto full_partial_size=product(n,partial_width);
-            bounded_observations=bank_allowed && compact_native_tips && substitution.free_rate && cats==4 &&
+            // Keep one compact row per tip when a fixed observation bank
+            // would hold the entire flat tree anyway.
+            bounded_observations=bank_allowed && compact_native_tips && (shared_root || taxa.size()>observation_slots) &&
+                substitution.free_rate && cats==4 &&
                 (substitution.states==4 || substitution.states==20) && sites>=64 && !MemoryBudget::current();
             const auto observation_width=product(sites,substitution.states);
             const auto tip_width=bounded_observations?0:observation_width;
@@ -3070,10 +3073,12 @@ struct SequenceLikelihood::Impl {
         // A private compact trial uses only native partials. It never needs
         // a second full-tree BEAGLE allocation or a concurrent backend install.
         shared_root(cache && share && (compact_trial || patterns.taxa.size()>=1000)),share_requested(share),
-        beagle_subtree_scales(cache&&share&&!shared_root&&!maximum_block&&!MemoryBudget::current()&&
-                            patterns.taxa.size()>=500&&substitution.free_rate&&substitution.rates.size()==4&&
-                            (substitution.states==4||substitution.states==20)),
-        compact_native_tips((shared_root || beagle_subtree_scales) && substitution.rates.size()>1 && !MemoryBudget::current()),
+        // The native edge profile can share tip masks across categories
+        // even when BEAGLE still verifies the root with flat scale factors.
+        compact_native_tips(!MemoryBudget::current() && (shared_root ? substitution.rates.size()>1 :
+            cache && share && !maximum_block && patterns.taxa.size()>=32 && substitution.free_rate &&
+            substitution.rates.size()==4 && (substitution.states==4 || substitution.states==20))),
+        beagle_subtree_scales(compact_native_tips && !shared_root && patterns.taxa.size()>=500),
         cache_root_scale_groups(cache && !share && !fixed_root && !maximum_block && !MemoryBudget::current() &&
                                 patterns.taxa.size()>=4096 && patterns.weights.size()>=128 &&
                                 substitution.rates.size()==4 &&
@@ -6211,8 +6216,9 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         // The branch sweep follows the entire root-to-edge path. Reuse its common
         // prefix across visits. At most one pair of numeric buffers per visited
         // depth is needed, including on highly unbalanced trees.
-        by_depth=impl_->branch_matches(tree) && (impl_->shared_root || impl_->beagle_subtree_scales) && s.free_rate && categories==4 && (n==4 || n==20) &&
-                            count>=64 && !impl_->block_patterns && !MemoryBudget::current();
+        by_depth=impl_->branch_matches(tree) && (impl_->shared_root || impl_->compact_native_tips) &&
+            s.free_rate && categories==4 && (n==4 || n==20) && count>=64 &&
+            !impl_->block_patterns && !MemoryBudget::current();
         // Assign tokens in the original order. No other caller can see
         // unfinished rows, and FailureGuard drops them if planning throws.
         if(by_depth && impl_->prepare_outside_path(count,path.size()+1)) {
