@@ -1,3 +1,82 @@
+## 1 January 2027 JST · aioi 0.1.79-dev
+
+M4/M6 maintenance for parts of RQ-05–06, RQ-08–12, RQ-14, RQ-17
+and RQ-20–21. The individual comparisons below use successive
+baselines. Their percentages cannot be added.
+
+- [Undated DTL](../tests/unit/dtlx_solve_performance.md) reuses
+  solver storage and avoids repeated work on transfer rows.
+  [Leaf elimination and normalization](validation/transfer-leaves-20270101.md)
+  then reduced CPU time by about 22% each on a fixed root profile and
+  a rate fit. The leaf shortcut is specific to Apple arm64.
+  The dense oracle and archived solver check the residuals and
+  restoration after failed solves.
+- On eligible Apple arm64 builds,
+  [GTR+R4](validation/dna-fit-20270101.md) and
+  [LG+R4](validation/lg-fit-20270101.md) reuse observations within
+  unchanged subtrees. Each fit still computes its own numerical
+  rows and preserves CPU scale order and root arithmetic.
+  [Parallel trial owners](validation/parallel-flat-trials-20270101.md)
+  can share the read-only layout through 499 tips if each trial
+  prunes serially. With 256 tips and eight requested threads the
+  45,000-evaluation GTR and LG searches took 51.45% and 8.1%
+  less wall time, respectively.
+- The CPU backend uses [ordered protein tiles](validation/neon-protein-tiles-20270101.md)
+  on NEON and [dense DNA pairs](validation/dense-dna-neon-20270101.md)
+  on eligible Apple Clang 21 builds. In 128-tip two-round searches
+  the respective wall times fell by 14.6% and 4.7%.
+  [Grouped log-scale additions](validation/grouped-log-scales-20270101.md)
+  saved 1.55% on the GTR search. The [Darwin build](validation/apple-arithmetic-20270101.md)
+  now targets the x86 contraction option to x86 slices.
+- Small [protein branch sweeps](validation/short-protein-branches-20270101.md)
+  can defer unused ancestors. [Compact observations and outside
+  messages](validation/flat-branch-memory-20270101.md) reduced
+  median process peak RSS by 58% for GTR and 60% for LG in the
+  128-tip comparisons against `b1531132`. These capped searches
+  used no explicit CPU or memory budget.
+- [Ordered outside messages](validation/flat-outside-20270101.md)
+  then cut elapsed time by 7.27% (GTR) and 3.46% (LG).
+  Median peak RSS rose on that step, including 9.0% for GTR.
+  At each of two optimization levels, 1,679 profiles agreed
+  with the previous version byte for byte.
+
+### End-to-end comparison with 0.1.78-dev
+
+On the M2 Max, [paired single-thread runs](validation/release-079-20270101.md)
+of 32-tip DTLX ML searches reached the same normal stop. GTR+R4 fell
+from 14.62 to 9.19 s (−37.15%) and LG+R4 from 38.45 to 22.07 s
+(−42.60%). Peak RSS fell 48.42% and 48.98%, respectively. At 128 tips
+the two-round searches took 47.03% and 48.22% less wall time and
+63.09% and 54.43% less peak RSS. These latter runs exhausted their
+round budget. Scores, trees, reconciliation, model exports, ordered
+search records and evaluation counts agreed across the two versions.
+These results apply to the tested generated inputs and build.
+
+With gaps and ambiguous observations at 128 tips, GTR and LG took
+39.97% and 45.52% less time to reach the same two-round limit.
+The paired JC controls showed smaller changes. Family-mean wall
+time fell 2.21–3.16% across the three native methods, with peak RSS
+up 1.88% for DL and 1.46% for DTL and down 0.91% for DTLX.
+
+### Validation on the delivery build
+
+The Release build at `9f68072f` passed all 138 CTests including the
+reference tests. The installed executable reported 0.1.79-dev.
+A separate arm64 Debug build with `-O1 -g`, ASan and UBSan passed
+16 focused tests covering the CPU kernels, sequence and reconciliation
+workspaces, allocation failure, rollback, optimization and bounds.
+The sanitizer build excludes the Release-only Apple paths. The SIMD-on
+universal Release build passed all 107 native tests on arm64. Both the
+executable and the CPU plugin contained arm64 and x86_64 slices.
+The x86_64 slice was built but has no runtime result here.
+
+The installed binary replayed saved fits from 0.1.76-dev and 0.1.78-dev,
+including partial-fit permission and checksum refusal checks. The latter
+used a copy of `support_previous.cmake` with just its input version
+assertion changed. The [five-method comparison](five_method_comparison.md)
+ran all 560 fits from scratch. Objectives, tree digests, η fields and
+accuracy metrics agreed with the 0.1.78-dev run in all 560 cases.
+
 ## 31 December 2026 JST · aioi 0.1.78-dev
 
 M4/M6 maintenance.
